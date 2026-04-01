@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EGITZ AI</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="app" class="egitz-container">
+        <!-- Hidden API Key Setup -->
+        <div id="apiKeyModal" class="api-key-modal hidden">
+            <div class="api-key-content">
+                <h2>🔑 API Configuration</h2>
+                <input type="password" id="apiKeyInput" placeholder="Enter your Gemini API Key" class="api-key-input">
+                <button onclick="saveApiKey()" class="api-btn-save">Save & Connect</button>
+                <p class="api-hint">Get your key from <a href="https://makersuite.google.com/app/apikey" target="_blank">Google AI Studio</a></p>
+            </div>
+        </div>
+
+        <!-- API Key Indicator (Yellow Dot) -->
+        <div id="apiDot" class="api-indicator" onclick="toggleApiModal()"></div>
+
+        <!-- Main Chat Interface -->
+        <div class="egitz-header">
+            <div class="header-content">
+                <h1 class="egitz-title">🚕 EGITZ AI</h1>
+                <p class="egitz-subtitle">Your Intelligent Ride</p>
+            </div>
+            <div class="header-icons">
+                <button class="icon-btn" onclick="toggleSettings()">⚙️</button>
+                <button class="icon-btn" onclick="clearChat()">🗑️</button>
+            </div>
+        </div>
+
+        <!-- Settings Panel -->
+        <div id="settingsPanel" class="settings-panel hidden">
+            <div class="settings-content">
+                <h3>Settings</h3>
+                <div class="setting-item">
+                    <label>Temperature (Creativity)</label>
+                    <input type="range" id="tempSlider" min="0" max="2" step="0.1" value="0.7" onchange="updateTemp(this.value)">
+                    <span id="tempValue">0.7</span>
+                </div>
+                <div class="setting-item">
+                    <label>Max Tokens</label>
+                    <input type="number" id="maxTokens" min="100" max="4096" value="1024" onchange="updateTokens(this.value)">
+                </div>
+                <div class="setting-item checkbox">
+                    <input type="checkbox" id="darkMode" onchange="toggleDarkMode()">
+                    <label>Dark Mode</label>
+                </div>
+                <button class="close-settings" onclick="toggleSettings()">✕</button>
+            </div>
+        </div>
+
+        <!-- Chat Messages -->
+        <div id="chatBox" class="chat-box">
+            <div class="welcome-message">
+                <h2>Welcome to EGITZ AI 🚕</h2>
+                <p>Your AI companion powered by Google Gemini</p>
+                <p class="hint">Click the yellow dot (↗) to add your API key</p>
+            </div>
+        </div>
+
+        <!-- Input Area -->
+        <div class="input-container">
+            <textarea id="messageInput" class="message-input" placeholder="Type your message here..." rows="3"></textarea>
+            <button id="sendBtn" class="send-button" onclick="sendMessage()">
+                📤 Send
+            </button>
+        </div>
+
+        <!-- Loading Indicator -->
+        <div id="loadingSpinner" class="loading hidden">
+            <div class="spinner"></div>
+            <p>EGITZ is thinking...</p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

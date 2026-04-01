@@ -1,0 +1,23 @@
+{
+  "name": "egitz-ai",
+  "version": "1.0.0",
+  "description": "EGITZ AI - Gemini API Chatbot with Fake Taxi Branding",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "@google/generative-ai": "^0.3.0",
+    "express": "^4.18.2",
+    "cors": "^2.8.5",
+    "dotenv": "^16.0.3"
+  },
+  "devDependencies": {
+    "vite": "^4.3.0",
+    "@vitejs/plugin-vue": "^4.2.0",
+    "vue": "^3.3.0"
+  }
+}
